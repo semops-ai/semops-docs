@@ -9,6 +9,7 @@
 ---
 
 ## Technical Definition
+
 Surface does have a technical definition in the digital analytics domain, and this framework merely extends it to include other domains and types of data sources. The standard [GA4 platform/device dimensions](https://support.google.com/analytics/answer/9143382?hl=en) define surface as a tuple:
 
 | Dimension         | Definition         | Examples                           |

@@ -1,10 +1,70 @@
 # Analytics Data Systems Essentials
 
-> The conceptual foundation and practical framework for understanding modern data systems with a focus on analytics and AI platforms.
+> The following is a practical framework for understanding modern data analytics systems.
 
-**Analytics Data Systems** are one of the [Data System Classification](data-system-classification.md) types — the ecosystem where analytical workloads, ML/AI training, and business intelligence operate. This document serves as the hub for understanding how these systems work.
 
-**Why Analytics Data Systems are the focus:** AI and ML live here. Training data, feature stores, model evaluation, and the feedback loops that improve models all operate within the analytical layer. Even when AI touches other system types (serving predictions, ingesting documents), the heavy lifting happens here.
+**Goal:** The goal is to provide a clear explanation of a complex space to both technical and non-technical readers. I believe that data systems can be better explained with neutral and evergreen underlying principles, and by avoiding vendor or marketing language.
+
+**Why Analytics Data Systems?** As a general rule, when the phrases data system, data architecture, big data, data pipelines, data platform are mentioned without further context, this is what is meant. These are the systems the cross-cut a business and provide intelligence for decision-making, whether humand or automated. For our purposes, this is also where the inputs to AI and ML live.
+
+
+
+- [Analytics Data Systems Essentials](#analytics-data-systems-essentials)
+  - [Three x Five x Seven Matrix](#three-x-five-x-seven-matrix)
+  - [Instrumentation \& Ownership Lens](#instrumentation--ownership-lens)
+  - [OLTP vs OLAP Lens](#oltp-vs-olap-lens)
+  - [Evolution Lens](#evolution-lens)
+  - [Events, Streams, and Tables Lens](#events-streams-and-tables-lens)
+  - [Domain Dependence Lens](#domain-dependence-lens)
+  - [Runtime Analytics Lens](#runtime-analytics-lens)
+  - [Surface Analysis Lens](#surface-analysis-lens)
+  - [Business Analytics Lens](#business-analytics-lens)
+  - [Key Takeaways](#key-takeaways)
+  - [Related Links](#related-links)
+    - [Parent Concepts](#parent-concepts)
+    - [Deep Dives](#deep-dives)
+    - [Related Lenses](#related-lenses)
+    - [Citations](#citations)
+
+
+---
+
+## Three x Five x Seven Matrix 
+
+> This matrix combines core principles from multiple frameworks in an attempt to provide "everything you need to know" in a small package.
+
+The matrix provides a compact set of core principles which explain what every data system has, does, and why.
+
+| View | Abstraction | Question | Notes |
+|------|-------------|----------|--------|
+| **Components** (7) | System architecture | "What are the infrastructure components we need?" | This is the tooling, services, etc., and its important to understand it neutrally without commercial jargon |
+| **Lifecycle** (5) | Data flow | "What happens to data?" | This explains every data and analytics system process. Even the fanciest systems still do one or more of these five things. |
+| **Functions** (6) | Engineering discipline | "How do we do it well?" | This explains the complex and ever-expanding set of disciplines, roles, product segments, etc. Cutting through the jargon will help anyone navigate build, buy and budgeting decisions. |
+
+```
+                        Functions ("how")
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Security │ Data Mgmt │ DataOps │ Arch │ Orch │ SWE          │
+   └─────────────────────────────────────────────────────────────┘
+                         ↕ ↕ ↕ ↕ ↕
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Generation → Ingestion → Storage → Transform → Serving      │
+   └─────────────────────────────────────────────────────────────┘
+                    LIFECYCLE (process - the "what")
+                         ↕ ↕ ↕ ↕ ↕
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Ingestion │ Storage │ Table │ Compute │ Orch │ Catalog │ ML │
+   └─────────────────────────────────────────────────────────────┘
+                 COMPONENTS (layers - the "with what")
+```
+
+**Key insights:**
+
+- Components define the architecture, lifecycle describes the data as it flows through those components, and functions explain the disciplines which align to job skillsets and systems and tooling categorization.
+- Vendor differentiation is execution quality and or scaling capacity, and not any fundamental capability
+- What practitioners call "the modern data stack" is an implementation of this framework
+
+**For complete coverage:** See [Data Engineering Core Framework](data-engineering-core-framework.md) for deep dives on each of the 7 components.
 
 ---
 
@@ -32,65 +92,6 @@ Analytics Data Systems uniquely cross organizational boundaries:
 This makes analytics instrumentation a "political orphan" — analytics wants deeper events, engineering does not want analytics concerns polluting the product, and neither owns the boundary.
 
 **Solution patterns:** Shared ownership model, analytics engineering at the boundary, self-service instrumentation frameworks, semantic layer enforcing definitions. See [Surface Analysis](surface-analysis.md) for a deeper framework on how data crosses organizational boundaries.
-
----
-
-## The Three Forces Lens
-
-> Every data architecture decision is shaped by three fundamental forces. These are physics, not preferences — they determine what is possible and what trade-offs exist.
-
-| Force | Range | Drives Design For |
-|-------|-------|-------------------|
-| **Volume & Velocity** | Small & static → Massive & streaming | *How much data? How fast does it grow?* |
-| **Latency** | Offline → Batch → Near-real-time → Real-time | *How fresh must insights be?* |
-| **Structure & Variability** | Strictly structured → Semi-structured → Unstructured | *How predictable is the data shape?* |
-
-**Key insights:**
-
-- These forces determine architecture, not vendor preferences or industry trends
-- Match architecture to actual forces — do not over-engineer for forces that do not apply
-- Platforms differ in implementation, not fundamentals — all respond to the same three forces
-
-**For complete coverage:** See [The Three Forces](three-forces.md) for detailed patterns on partitioning, scaling, streaming vs. batch, schema strategies, and platform-specific guidance.
-
----
-
-## Three x Five x Seven Matrix Lens
-
-> A framework for understanding what analytics data systems are made of, how data flows through them, and what disciplines keep them running well.
-
-| View | Abstraction | Question | Nature |
-|------|-------------|----------|--------|
-| **Components** (7) | System architecture | "What do we build with?" | Nouns (layers, tools) |
-| **Lifecycle** (5) | Data flow | "What happens to data?" | Verbs (stages, activities) |
-| **Functions** (6) | Engineering discipline | "How do we do it well?" | Practices (cross-cutting) |
-
-```
-                        Functions ("how")
-   ┌─────────────────────────────────────────────────────────────┐
-   │ Security │ Data Mgmt │ DataOps │ Arch │ Orch │ SWE          │
-   └─────────────────────────────────────────────────────────────┘
-                         ↕ ↕ ↕ ↕ ↕
-   ┌─────────────────────────────────────────────────────────────┐
-   │ Generation → Ingestion → Storage → Transform → Serving      │
-   └─────────────────────────────────────────────────────────────┘
-                    LIFECYCLE (process - the "what")
-                         ↕ ↕ ↕ ↕ ↕
-   ┌─────────────────────────────────────────────────────────────┐
-   │ Ingestion │ Storage │ Table │ Compute │ Orch │ Catalog │ ML │
-   └─────────────────────────────────────────────────────────────┘
-                 COMPONENTS (layers - the "with what")
-```
-
-**Key insights:**
-
-- Components are assembled into a platform; Lifecycle flows through those components; Functions ensure quality at every intersection
-- Vendor differentiation is execution quality, not fundamental capability
-- What practitioners call "the modern data stack" is an implementation of this framework
-
-> *Framework adapted from [Reis & Housley (2022)](https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/), Fundamentals of Data Engineering, O'Reilly Media.*
-
-**For complete coverage:** See [Data Engineering Core Framework](data-engineering-core-framework.md) for deep dives on each of the 7 components.
 
 ---
 
@@ -133,6 +134,8 @@ This makes analytics instrumentation a "political orphan" — analytics wants de
 ## Events, Streams, and Tables Lens
 
 > The time-to-structure continuum.
+
+
 
 | Concept | Temporal Focus | Data Shape | Example Systems | Analogy |
 |---------|----------------|------------|-----------------|---------|
@@ -182,6 +185,8 @@ Some analytical workloads happen at runtime in operational systems:
 **Key insight:** These are BOTH operational AND analytical. The operational side delivers output to customers in real-time; the analytical side creates feedback loops to improve future outputs.
 
 **AI Lens:** This is where inference/serving meets the analytical layer — relevant primarily for companies whose product is AI/ML-driven.
+
+Many of today's most advanced and expensive solutions are advanced and expensive because they are solving for speed. "Real time", "event-based", and other terms like this are the clue, and these systems are only required, typically, if you are processing data in real-time or near-real-time as part of an application that requires this. Think Netflix recommendations loading on your TV, not a really good dashboard.
 
 ---
 
